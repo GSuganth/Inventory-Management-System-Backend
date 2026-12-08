@@ -9,6 +9,7 @@ import com.stockflow.auth.dto.UserProfileResponse;
 import com.stockflow.auth.service.AuthService;
 import com.stockflow.security.UserPrincipal;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -32,6 +33,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
+    @SecurityRequirements
     @Operation(summary = "Register a new user and organization")
     public ResponseEntity<AuthResponse> register(
             @Valid @RequestBody RegisterRequest request,
@@ -44,6 +46,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @SecurityRequirements
     @Operation(summary = "Authenticate user and issue JWT + refresh token")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody LoginRequest request,
@@ -56,6 +59,7 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
+    @SecurityRequirements
     @Operation(summary = "Rotate refresh token and issue new access token")
     public ResponseEntity<AuthResponse> refresh(
             @Valid @RequestBody RefreshTokenRequest request,
@@ -68,6 +72,7 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
+    @SecurityRequirements
     @Operation(summary = "Revoke refresh token")
     public ResponseEntity<Void> logout(@Valid @RequestBody RefreshTokenRequest request) {
         authService.logout(request);

@@ -20,6 +20,7 @@ public interface InventoryRepository extends JpaRepository<Inventory, UUID>, Jpa
     @EntityGraph(attributePaths = {"warehouse", "product"})
     Optional<Inventory> findByIdAndOrganizationId(UUID id, UUID organizationId);
 
+    @EntityGraph(attributePaths = {"warehouse", "product"})
     Optional<Inventory> findByOrganizationIdAndWarehouseIdAndProductId(
             UUID organizationId, UUID warehouseId, UUID productId);
 }
