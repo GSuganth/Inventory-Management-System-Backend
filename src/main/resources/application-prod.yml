@@ -4,7 +4,7 @@ server:
 
 spring:
   datasource:
-    # Neon JDBC format: jdbc:postgresql://<host>:5432/<db>?sslmode=require
+    # Cloud PostgreSQL JDBC format (Aiven / Neon): jdbc:postgresql://<host>:<port>/<db>?sslmode=require
     url: ${DATABASE_URL}
     username: ${DATABASE_USERNAME}
     password: ${DATABASE_PASSWORD}
