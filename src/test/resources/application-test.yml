@@ -1,10 +1,8 @@
 spring:
-  config:
-    import: optional:file:.env[.properties]
   datasource:
     url: jdbc:postgresql://${TEST_DB_HOST:localhost}:${TEST_DB_PORT:5432}/${TEST_DB_NAME:stockflow_test}
     username: ${TEST_DB_USERNAME:postgres}
-    password: ${TEST_DB_PASSWORD:}
+    password: ${TEST_DB_PASSWORD:admin123}
   jpa:
     show-sql: false
 
